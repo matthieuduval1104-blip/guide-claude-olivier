@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Claude — Bien démarrer</title>
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <style>
+
+/* ══════════════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Satoshi', sans-serif;
+    color: #0A0A0A;
+    background: #FFFFFF;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ══════════════════════════════════════════════
+   PRINT — A4
+   ══════════════════════════════════════════════ */
+@page {
+    size: A4;
+    margin: 0;
+}
+@media print {
+    body { font-size: 13px; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; break-before: page; }
+    .page-break-avoid { page-break-inside: avoid; break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+}
+
+/* ══════════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════════ */
+.page-wrap { max-width: 900px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 64px 0; border-bottom: 1px solid #E8E8E8; }
+.section:last-child { border-bottom: none; }
+
+/* ══════════════════════════════════════════════
+   COVER PAGE
+   ══════════════════════════════════════════════ */
+.cover {
+    background: #0A0A0A;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px;
+    color: #FFFFFF;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+}
+.cover-version {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+}
+.cover-main { padding: 40px 0; }
+.cover-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4A7C59;
+    margin-bottom: 24px;
+}
+.cover-title {
+    font-size: clamp(56px, 7vw, 88px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 32px;
+}
+.cover-sub {
+    font-size: 19px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    max-width: 480px;
+    font-weight: 500;
+}
+.cover-divider {
+    width: 48px;
+    height: 2px;
+    background: #4A7C59;
+    margin: 32px 0;
+}
+.cover-sections {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.cover-section-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cover-section-num {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #4A7C59;
+}
+.cover-section-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+}
+.cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+}
+.cover-footer-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.5;
+}
+.cover-footer-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+}
+
+/* ══════════════════════════════════════════════
+   TABLE DES MATIÈRES
+   ══════════════════════════════════════════════ */
+.toc-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px;
+    background: #FFFFFF;
+}
+.toc-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #AAAAAA;
+    margin-bottom: 40px;
+}
+.toc-list { display: flex; flex-direction: column; gap: 0; }
+.toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    text-decoration: none;
+    color: #0A0A0A;
+    padding: 16px 0;
+    border-bottom: 1px solid #E8E8E8;
+    transition: opacity 0.15s;
+}
+.toc-item:first-child { border-top: 1px solid #E8E8E8; }
+.toc-item:hover { opacity: 0.5; }
+.toc-num {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #4A7C59;
+    flex-shrink: 0;
+    min-width: 28px;
+}
+.toc-name {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    flex: 1;
+}
+.toc-desc {
+    font-size: 12px;
+    color: #AAAAAA;
+    text-align: right;
+    flex-shrink: 0;
+    max-width: 240px;
+    line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════
+   SECTION HEADERS
+   ══════════════════════════════════════════════ */
+.section-header { margin-bottom: 40px; }
+.section-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #AAAAAA;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-num {
+    color: #4A7C59;
+}
+.section-title {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+.section-intro {
+    font-size: 16px;
+    color: #444444;
+    line-height: 1.65;
+    max-width: 640px;
+    border-left: 3px solid #4A7C59;
+    padding-left: 18px;
+}
+
+/* ══════════════════════════════════════════════
+   PROSE
+   ══════════════════════════════════════════════ */
+h3 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0A0A0A;
+    margin-bottom: 12px;
+    margin-top: 32px;
+}
+h3:first-child { margin-top: 0; }
+p { font-size: 15px; color: #444444; line-height: 1.65; margin-bottom: 12px; }
+p:last-child { margin-bottom: 0; }
+p strong { color: #0A0A0A; font-weight: 700; }
+
+/* ══════════════════════════════════════════════
+   ANALOGIE / METAPHORE
+   ══════════════════════════════════════════════ */
+.analogy {
+    background: #F7F7F7;
+    border-left: 3px solid #0A0A0A;
+    padding: 20px 24px;
+    margin: 28px 0;
+    border-radius: 0 2px 2px 0;
+}
+.analogy-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #AAAAAA;
+    margin-bottom: 6px;
+}
+.analogy-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0A0A0A;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* ══════════════════════════════════════════════
+   EXEMPLES DE PROMPTS
+   ══════════════════════════════════════════════ */
+.examples-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #E8E8E8;
+    border: 1px solid #E8E8E8;
+    margin: 24px 0;
+}
+.example-card {
+    background: #FFFFFF;
+    padding: 20px 22px;
+}
+.example-card--good { background: #F3F9F5; }
+.example-card--bad  { background: #FDF4F4; }
+.example-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.example-label--good { color: #4A7C59; }
+.example-label--bad  { color: #C04040; }
+.example-prompt {
+    font-size: 14px;
+    color: #0A0A0A;
+    line-height: 1.55;
+    font-style: italic;
+    background: rgba(0,0,0,0.04);
+    padding: 10px 14px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    border-left: 2px solid rgba(0,0,0,0.1);
+}
+.example-prompt--good { border-left-color: #4A7C59; background: rgba(74,124,89,0.06); }
+.example-prompt--bad  { border-left-color: #C04040; background: rgba(192,64,64,0.06); }
+.example-why {
+    font-size: 12px;
+    color: #888888;
+    line-height: 1.45;
+}
+.example-why strong { color: #0A0A0A; font-weight: 700; }
+
+/* Example simple (colonne unique) */
+.example-single {
+    border: 1px solid #E8E8E8;
+    margin: 16px 0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+.example-single .example-card { padding: 16px 20px; }
+
+/* ══════════════════════════════════════════════
+   ÉTAPES NUMÉROTÉES
+   ══════════════════════════════════════════════ */
+.steps { display: flex; flex-direction: column; gap: 1px; background: #E8E8E8; border: 1px solid #E8E8E8; margin: 24px 0; }
+.step {
+    background: #FFFFFF;
+    padding: 16px 20px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+.step-num {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #4A7C59;
+    flex-shrink: 0;
+    padding-top: 2px;
+    min-width: 24px;
+}
+.step-body { flex: 1; }
+.step-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0A0A0A;
+    margin-bottom: 3px;
+}
+.step-desc {
+    font-size: 13px;
+    color: #777777;
+    line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════════
+   RÈGLES / TIPS
+   ══════════════════════════════════════════════ */
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #E8E8E8;
+    border: 1px solid #E8E8E8;
+    margin: 24px 0;
+}
+.rule-card {
+    background: #FFFFFF;
+    padding: 20px 22px;
+}
+.rule-num {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #F0F0F0;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.rule-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0A0A0A;
+    margin-bottom: 6px;
+}
+.rule-desc {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.5;
+}
+.rule-desc strong { color: #0A0A0A; }
+
+/* ══════════════════════════════════════════════
+   À RETENIR
+   ══════════════════════════════════════════════ */
+.retenir {
+    background: #0A0A0A;
+    color: #FFFFFF;
+    padding: 24px 28px;
+    margin-top: 40px;
+    border-radius: 2px;
+}
+.retenir-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4A7C59;
+    margin-bottom: 12px;
+}
+.retenir-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+}
+.retenir ul {
+    margin: 8px 0 0 0;
+    padding: 0;
+    list-style: none;
+}
+.retenir ul li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+}
+.retenir ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #4A7C59;
+    font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════
+   INFOS / AVERTISSEMENTS
+   ══════════════════════════════════════════════ */
+.info {
+    background: #FFF9EC;
+    border-left: 3px solid #E8A020;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 2px 2px 0;
+}
+.info-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C07820;
+    margin-bottom: 4px;
+}
+.info-text {
+    font-size: 13px;
+    color: #555555;
+    line-height: 1.5;
+}
+.info-text strong { color: #0A0A0A; font-weight: 700; }
+
+/* ══════════════════════════════════════════════
+   TAGS
+   ══════════════════════════════════════════════ */
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid #E8E8E8;
+    color: #555555;
+}
+.tag--green { background: rgba(74,124,89,0.08); color: #4A7C59; border-color: rgba(74,124,89,0.2); }
+.tag--black { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
+
+/* ══════════════════════════════════════════════
+   FEATURE LIST (Projets)
+   ══════════════════════════════════════════════ */
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: #E8E8E8;
+    border: 1px solid #E8E8E8;
+    margin: 20px 0;
+}
+.feature-item {
+    background: #FFFFFF;
+    padding: 14px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.feature-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+.feature-body { flex: 1; }
+.feature-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0A0A0A;
+    margin-bottom: 2px;
+}
+.feature-desc {
+    font-size: 13px;
+    color: #777777;
+    line-height: 1.45;
+}
+
+/* ══════════════════════════════════════════════
+   DIVIDER
+   ══════════════════════════════════════════════ */
+.divider {
+    width: 32px;
+    height: 2px;
+    background: #4A7C59;
+    margin: 28px 0;
+}
+
+/* ══════════════════════════════════════════════
+   STICKY NAV (écran seulement)
+   ══════════════════════════════════════════════ */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8E8E8;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+}
+.sticky-nav a {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #AAAAAA;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+.sticky-nav a:hover { color: #0A0A0A; }
+
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COUVERTURE
+     ══════════════════════════════════════════════ -->
+<div class="cover page-break-avoid">
+    <div class="cover-top">
+        <div class="cover-label">Guide pratique</div>
+        <div class="cover-version">Mars 2026</div>
+    </div>
+
+    <div class="cover-main">
+        <div class="cover-eyebrow">Claude Pro — Prise en main</div>
+        <h1 class="cover-title">Bien<br>démarrer<br>avec<br>Claude</h1>
+        <div class="cover-divider"></div>
+        <p class="cover-sub">Tout ce qu'il faut savoir pour utiliser Claude au quotidien — sans jargon, avec des exemples concrets tirés de la cuisine et de l'enseignement.</p>
+    </div>
+
+    <div>
+        <div class="cover-sections">
+            <div class="cover-section-item">
+                <span class="cover-section-num">01</span>
+                <span class="cover-section-name">C'est quoi Claude ?</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">02</span>
+                <span class="cover-section-name">Le Chat</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">03</span>
+                <span class="cover-section-name">Bien lui parler</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">04</span>
+                <span class="cover-section-name">Les Projets</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">05</span>
+                <span class="cover-section-name">Les Fichiers</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">06</span>
+                <span class="cover-section-name">Claude Code</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">07</span>
+                <span class="cover-section-name">Limites & réflexes</span>
+            </div>
+            <div class="cover-section-item">
+                <span class="cover-section-num">08</span>
+                <span class="cover-section-name">Cas concret — Fiche cuisine</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="cover-footer">
+        <div class="cover-footer-note">
+            Préparé pour un usage personnel &amp; professionnel<br>
+            École hôtelière · Restaurant Poiskai Sud
+        </div>
+        <div class="cover-footer-date">Claude Pro · 2026</div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAV (écran seulement)
+     ══════════════════════════════════════════════ -->
+<nav class="sticky-nav no-print">
+    <a href="#s1">01 · C'est quoi</a>
+    <a href="#s2">02 · Le Chat</a>
+    <a href="#s3">03 · Bien parler</a>
+    <a href="#s4">04 · Projets</a>
+    <a href="#s5">05 · Fichiers</a>
+    <a href="#s6">06 · Code</a>
+    <a href="#s7">07 · Limites</a>
+    <a href="#s8">08 · Cas concret</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     TABLE DES MATIÈRES
+     ══════════════════════════════════════════════ -->
+<div class="toc-page page-break">
+    <div class="toc-label">Sommaire</div>
+    <nav class="toc-list">
+        <a href="#s1" class="toc-item">
+            <span class="toc-num">01</span>
+            <span class="toc-name">C'est quoi Claude ?</span>
+            <span class="toc-desc">Ce qu'il fait, ce qu'il ne fait pas, comment le voir</span>
+        </a>
+        <a href="#s2" class="toc-item">
+            <span class="toc-num">02</span>
+            <span class="toc-name">Le Chat</span>
+            <span class="toc-desc">Démarrer, écrire, itérer, les boutons utiles</span>
+        </a>
+        <a href="#s3" class="toc-item">
+            <span class="toc-num">03</span>
+            <span class="toc-name">Bien lui parler</span>
+            <span class="toc-desc">Les 4 règles pour obtenir ce qu'on veut vraiment</span>
+        </a>
+        <a href="#s4" class="toc-item">
+            <span class="toc-num">04</span>
+            <span class="toc-name">Les Projets</span>
+            <span class="toc-desc">Organiser son travail, donner de la mémoire à Claude</span>
+        </a>
+        <a href="#s5" class="toc-item">
+            <span class="toc-num">05</span>
+            <span class="toc-name">Les Fichiers</span>
+            <span class="toc-desc">Envoyer des documents, des photos, des recettes</span>
+        </a>
+        <a href="#s6" class="toc-item">
+            <span class="toc-num">06</span>
+            <span class="toc-name">Claude Code</span>
+            <span class="toc-desc">Ce que c'est — et pourquoi on n'en parlera pas longtemps</span>
+        </a>
+        <a href="#s7" class="toc-item">
+            <span class="toc-num">07</span>
+            <span class="toc-name">Limites & bons réflexes</span>
+            <span class="toc-desc">Ce que Claude ne sait pas faire, comment vérifier</span>
+        </a>
+        <a href="#s8" class="toc-item">
+            <span class="toc-num">08</span>
+            <span class="toc-name">Cas concret</span>
+            <span class="toc-desc">Créer une fiche de cuisine pédagogique de A à Z</span>
+        </a>
+    </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — C'EST QUOI CLAUDE ?
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s1">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">01</span> Introduction</div>
+        <h2 class="section-title">C'est quoi<br>Claude ?</h2>
+        <p class="section-intro">Claude est une intelligence artificielle développée par Anthropic. C'est un assistant avec qui tu peux avoir une vraie conversation, par écrit, pour qu'il t'aide dans ton travail au quotidien.</p>
+    </div>
+
+    <div class="analogy">
+        <div class="analogy-label">La bonne image</div>
+        <div class="analogy-text">"Claude, c'est comme avoir un commis ultra-compétent qui ne connaît pas encore ta cuisine — mais qui apprend vite, qui ne se plaint jamais, et qui est disponible 24h/24."</div>
+    </div>
+
+    <h3>Ce que Claude sait faire</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">✍️</div>
+            <div class="feature-body">
+                <div class="feature-title">Écrire et reformuler</div>
+                <div class="feature-desc">Emails, descriptions de plats, cours, évaluations, posts Instagram, réponses aux avis clients…</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🧠</div>
+            <div class="feature-body">
+                <div class="feature-title">Réfléchir avec toi</div>
+                <div class="feature-desc">Trouver des idées, construire un raisonnement, préparer un plan de cours ou un menu cohérent.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📄</div>
+            <div class="feature-body">
+                <div class="feature-title">Résumer des documents</div>
+                <div class="feature-desc">Tu lui envoies un texte long, il t'en sort les points essentiels en 30 secondes.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔍</div>
+            <div class="feature-body">
+                <div class="feature-title">Traduire, corriger, améliorer</div>
+                <div class="feature-desc">Orthographe, grammaire, ton, niveau de langue — il s'adapte à ce que tu veux.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💡</div>
+            <div class="feature-body">
+                <div class="feature-title">Expliquer des choses complexes</div>
+                <div class="feature-desc">Tu lui demandes d'expliquer comme à un enfant de 10 ans ou comme à un chef étoilé. Il s'adapte.</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Ce que Claude ne sait PAS faire</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">🌐</div>
+            <div class="feature-body">
+                <div class="feature-title">Chercher sur internet en temps réel</div>
+                <div class="feature-desc">Il ne consulte pas Google. Sa connaissance s'arrête à une date donnée (début 2025). Pour des infos récentes, vérifie toi-même.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📞</div>
+            <div class="feature-body">
+                <div class="feature-title">Passer des appels, envoyer des emails</div>
+                <div class="feature-desc">Il rédige, mais c'est toi qui envoies. Il ne fait rien à ta place en dehors de la conversation.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💯</div>
+            <div class="feature-body">
+                <div class="feature-title">Avoir toujours raison</div>
+                <div class="feature-desc">Il peut se tromper, inventer des faits ou des chiffres avec confiance. Toujours vérifier ce qui compte vraiment.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Comment y accéder ?</h3>
+    <p>Claude Pro s'utilise sur <strong>claude.app</strong> depuis ton navigateur (Chrome, Safari, Firefox). Pas besoin d'installer quoi que ce soit. Tu te connectes avec ton email et ton mot de passe, et c'est parti.</p>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Claude est un assistant qui écrit, réfléchit et reformule avec toi.</div>
+        <ul>
+            <li>Il ne fait rien "dans le monde réel" — il travaille dans la conversation</li>
+            <li>Il ne se souvient pas de toi entre deux conversations (sauf dans les Projets — section 04)</li>
+            <li>Il peut se tromper — traite ses réponses comme une première proposition, pas comme une vérité absolue</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — LE CHAT
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s2">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">02</span> Les bases</div>
+        <h2 class="section-title">Le Chat</h2>
+        <p class="section-intro">La conversation est l'outil principal. C'est ici que tout se passe : tu écris, Claude répond, tu affines, il corrige. Simple comme un SMS, mais beaucoup plus puissant.</p>
+    </div>
+
+    <h3>Comment ça marche en 4 étapes</h3>
+
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-body">
+                <div class="step-title">Tu ouvres une nouvelle conversation</div>
+                <div class="step-desc">Clique sur <strong>"New conversation"</strong> ou <strong>"Nouvelle conversation"</strong> dans le menu de gauche. Chaque conversation repart de zéro — Claude ne se souvient pas de ce que tu lui as dit hier.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-body">
+                <div class="step-title">Tu écris ta demande dans le champ en bas</div>
+                <div class="step-desc">Pas besoin d'être formel. Écris comme si tu parlais à quelqu'un. Appuie sur <strong>Entrée</strong> (ou le bouton envoyer) pour envoyer.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-body">
+                <div class="step-title">Claude répond</div>
+                <div class="step-desc">Sa réponse apparaît en quelques secondes. Si ce n'est pas exactement ce que tu voulais, <strong>ne recommence pas de zéro</strong> — dis-lui juste ce qui ne va pas.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">04</span>
+            <div class="step-body">
+                <div class="step-title">Tu affines</div>
+                <div class="step-desc">C'est là que ça devient intéressant. Tu peux dire "trop long", "plus pro", "sans les bullet points", "donne-moi 3 versions différentes"… Claude s'adapte.</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Les boutons utiles</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">📋</div>
+            <div class="feature-body">
+                <div class="feature-title">Copier la réponse</div>
+                <div class="feature-desc">Une petite icône de copie apparaît en bas de chaque réponse. Un clic et c'est dans ton presse-papier, prêt à coller dans Word, un email ou Instagram.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔄</div>
+            <div class="feature-body">
+                <div class="feature-title">Régénérer</div>
+                <div class="feature-desc">La réponse ne te convient pas du tout ? Tu peux demander à Claude de recommencer avec les mêmes instructions mais une approche différente.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">✏️</div>
+            <div class="feature-body">
+                <div class="feature-title">Modifier ton message</div>
+                <div class="feature-desc">Tu peux cliquer sur un message que tu as envoyé pour le modifier. Claude régénère alors sa réponse en tenant compte de ta correction.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Exemple concret — Répondre à un avis Google</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--bad">
+            <div class="example-label example-label--bad">❌ Trop vague</div>
+            <div class="example-prompt example-prompt--bad">"Réponds à cet avis."</div>
+            <div class="example-why">Claude ne sait pas quel ton tu veux, si c'est un avis positif ou négatif, si tu veux être chaleureux ou professionnel. Il va inventer quelque chose de générique.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Bien formulé</div>
+            <div class="example-prompt example-prompt--good">"Je gère Poiskai Sud, un restaurant spécialisé en poisson fumé et coquillages à Nantes. Un client a laissé cet avis négatif sur Google : [colle l'avis]. Aide-moi à répondre de façon professionnelle et apaisante, en une dizaine de lignes. Ton chaleureux mais ferme."</div>
+            <div class="example-why"><strong>Contexte + demande précise + format + ton</strong> — Claude sait exactement quoi faire.</div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">💡 Astuce</div>
+        <div class="info-text">Si Claude te donne une réponse trop longue, dis simplement : <strong>"Raccourcis à 5 lignes maximum."</strong> Si elle est trop formelle : <strong>"Plus décontracté, comme si je parlais à un habitué."</strong> Il obéit.</div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Le chat, c'est un aller-retour. Rarement parfait du premier coup — et c'est normal.</div>
+        <ul>
+            <li>Chaque conversation repart de zéro (sauf dans les Projets)</li>
+            <li>Si la réponse n'est pas bonne, dis-lui ce qui ne va pas plutôt que de tout recommencer</li>
+            <li>Plus tu affines, meilleur il devient dans cette conversation</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — BIEN LUI PARLER
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s3">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">03</span> La méthode</div>
+        <h2 class="section-title">Bien lui<br>parler</h2>
+        <p class="section-intro">La qualité de la réponse dépend directement de la qualité de la demande. Quatre règles simples pour toujours obtenir ce qu'on veut.</p>
+    </div>
+
+    <div class="analogy">
+        <div class="analogy-label">L'image du restaurant</div>
+        <div class="analogy-text">"Quand un client dit 'donnez-moi quelque chose de bon', c'est plus difficile à servir que 'un poisson, pas trop lourd, pas de crustacés, j'aime le citron'. Claude, c'est pareil."</div>
+    </div>
+
+    <div class="rules-grid">
+        <div class="rule-card page-break-avoid">
+            <div class="rule-num">01</div>
+            <div class="rule-title">Dis qui tu es</div>
+            <div class="rule-desc">Donne ton <strong>contexte</strong>. Claude ne sait rien de toi par défaut. En lui disant que tu es prof de cuisine dans une école hôtelière, il adapte immédiatement son niveau et son angle.</div>
+        </div>
+        <div class="rule-card page-break-avoid">
+            <div class="rule-num">02</div>
+            <div class="rule-title">Dis ce que tu veux exactement</div>
+            <div class="rule-desc">Sois <strong>précis sur la demande</strong>. "Aide-moi" est trop vague. "Rédige une introduction de 3 lignes pour ce cours sur les fermentations" est parfait.</div>
+        </div>
+        <div class="rule-card page-break-avoid">
+            <div class="rule-num">03</div>
+            <div class="rule-title">Dis dans quel format</div>
+            <div class="rule-desc">Tableau, liste à puces, paragraphe, email, script… Si tu ne dis rien, Claude choisit. Dis-lui ce que tu veux : <strong>"en 5 bullet points"</strong>, <strong>"en un seul paragraphe"</strong>, <strong>"format email professionnel"</strong>.</div>
+        </div>
+        <div class="rule-card page-break-avoid">
+            <div class="rule-num">04</div>
+            <div class="rule-title">Dis si c'est bien (ou pas)</div>
+            <div class="rule-desc">C'est un dialogue. Si la réponse est bonne : <strong>copie et utilise.</strong> Si elle est passable : dis ce qui manque. Si elle est mauvaise : dis pourquoi. Il apprend vite dans la conversation.</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Exemples — Préparer un cours</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--bad">
+            <div class="example-label example-label--bad">❌ À éviter</div>
+            <div class="example-prompt example-prompt--bad">"Fais-moi un cours sur les sauces."</div>
+            <div class="example-why">Trop large. Claude va produire quelque chose de générique, trop long, pas adapté à ton niveau d'élèves.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ La bonne version</div>
+            <div class="example-prompt example-prompt--good">"Je suis prof de cuisine en 2e année de BTS hôtellerie à Nantes. Je prépare un cours de 2h sur les sauces émulsionnées (mayo, hollandaise, béarnaise). Mes élèves ont déjà vu les fonds de sauce. Propose-moi un plan de cours structuré, avec une progression logique et 2-3 idées d'exercices pratiques."</div>
+            <div class="example-why"><strong>Qui tu es + niveau élèves + sujet précis + ce qu'ils savent déjà + format souhaité.</strong> Claude va produire quelque chose d'utilisable directement.</div>
+        </div>
+    </div>
+
+    <h3>Exemples — Créer un plat pour la carte</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--bad">
+            <div class="example-label example-label--bad">❌ À éviter</div>
+            <div class="example-prompt example-prompt--bad">"Propose-moi une recette de poisson."</div>
+            <div class="example-why">Il va te sortir une recette standard sans tenir compte de ton positionnement, de la saison, de ton équipe ou de tes contraintes.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ La bonne version</div>
+            <div class="example-prompt example-prompt--good">"Je tiens Poiskai Sud à Nantes, un restaurant centré sur le poisson fumé et les coquillages. On est en avril, je veux une nouvelle entrée froide en accord avec mon ADN maison. Budget matière : 4€ max la portion. Style : simple, généreux, artisanal. Propose 3 idées différentes avec les ingrédients principaux."</div>
+            <div class="example-why"><strong>Contexte restaurant + saison + contrainte budget + style + restriction + format 3 idées.</strong></div>
+        </div>
+    </div>
+
+    <h3>Exemples — Communication restaurant</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--bad">
+            <div class="example-label example-label--bad">❌ À éviter</div>
+            <div class="example-prompt example-prompt--bad">"Écris un post Instagram pour mon restaurant."</div>
+            <div class="example-why">Sans contexte, il va sortir quelque chose de fade et générique. "Venez découvrir nos saveurs méditerranéennes !" — tu peux faire ça sans IA.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ La bonne version</div>
+            <div class="example-prompt example-prompt--good">"Je fais un post Instagram pour annoncer le retour de notre tartare de sardines marinées pour l'été. Le ton de Poiskai Sud : chaleureux, ancré dans le Sud, sans chichi. Pas d'emojis excessifs. Texte court (5-6 lignes max), avec une accroche forte en première phrase."</div>
+            <div class="example-why"><strong>Sujet précis + ton de la marque + contraintes format + accroche.</strong></div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">💡 Le truc à retenir</div>
+        <div class="info-text">Imagine que tu briefes un stagiaire très intelligent mais qui ne connaît pas ton établissement. Plus ton brief est précis, moins il va improviser — et mieux ce sera.</div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir — Les 4 règles</div>
+        <div class="retenir-text">Contexte → Demande précise → Format → Retour</div>
+        <ul>
+            <li>Dis qui tu es et dans quel contexte tu travailles</li>
+            <li>Sois précis sur ce que tu veux (pas "aide-moi", mais "rédige…", "propose…", "résume…")</li>
+            <li>Précise le format de sortie (longueur, style, structure)</li>
+            <li>Réagis à sa réponse pour qu'il s'affine — c'est un dialogue, pas un moteur de recherche</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 — LES PROJETS
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s4">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">04</span> Organisation</div>
+        <h2 class="section-title">Les<br>Projets</h2>
+        <p class="section-intro">Les Projets, c'est la fonctionnalité la plus puissante de Claude Pro. C'est ce qui transforme Claude d'un assistant générique en quelqu'un qui te connaît vraiment.</p>
+    </div>
+
+    <div class="analogy">
+        <div class="analogy-label">L'image du dossier</div>
+        <div class="analogy-text">"Un Projet, c'est comme un dossier sur ton bureau avec une note de service collée dessus : qui tu es, quel est le sujet, ce qu'on y fait. Chaque fois que tu ouvres ce dossier, Claude relit la note et repart dans le bon contexte."</div>
+    </div>
+
+    <h3>Ce qu'un Projet apporte</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">🧠</div>
+            <div class="feature-body">
+                <div class="feature-title">La mémoire entre les conversations</div>
+                <div class="feature-desc">Sans Projet : Claude oublie tout à chaque nouvelle conversation. Avec un Projet : il garde le contexte que tu lui as donné. Tu n'as plus à te présenter à chaque fois.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📁</div>
+            <div class="feature-body">
+                <div class="feature-title">Des fichiers partagés</div>
+                <div class="feature-desc">Tu peux déposer des documents dans le Projet (une carte de restaurant, un programme de cours, une liste de recettes). Claude y a accès dans toutes les conversations de ce Projet.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-body">
+                <div class="feature-title">Un Claude "calibré" pour chaque usage</div>
+                <div class="feature-desc">Ton Projet "École" peut définir que Claude est un assistant pédagogique pour des BTS 2e année. Ton Projet "Poiskai Sud" peut définir que Claude connaît ton style de cuisine et ton positionnement.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Comment créer un Projet</h3>
+
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-body">
+                <div class="step-title">Dans le menu de gauche, clique sur "Projets"</div>
+                <div class="step-desc">Puis "Nouveau projet". Donne-lui un nom clair : "École hôtelière", "Poiskai Sud", "Compta perso"…</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-body">
+                <div class="step-title">Rédige les "Instructions du projet"</div>
+                <div class="step-desc">C'est la note de service. En 5-10 lignes, dis à Claude qui tu es, quel est le contexte, ce qu'il doit savoir en permanence, comment il doit se comporter.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-body">
+                <div class="step-title">Ajoute des fichiers si besoin</div>
+                <div class="step-desc">Carte du restaurant en PDF, programme de l'année, recettes signatures… Claude les lit et peut s'en servir.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">04</span>
+            <div class="step-body">
+                <div class="step-title">Crée des conversations à l'intérieur du Projet</div>
+                <div class="step-desc">Chaque sujet = une conversation. "Carte été 2026", "Cours fermentation mai", "Réponses avis Google"… Tu retrouves tout facilement.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Exemple — Instructions pour le Projet "Poiskai Sud"</h3>
+
+    <div class="example-single">
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Instructions de Projet bien rédigées</div>
+            <div class="example-prompt example-prompt--good">"Je suis chef et gérant du restaurant Poiskai Sud à Nantes. Cuisine méditerranéenne, ambiance décontractée, clientèle locale fidèle. Carte courte (6-8 plats), produits frais, influence Sud de France et Méditerranée. Je n'utilise jamais de crustacés ni de gibier.<br><br>Quand je te parle ici, aide-moi sur : rédaction de la carte, posts réseaux sociaux, réponses aux avis clients, idées de plats, gestion fournisseurs. Ton : direct, chaleureux, sans chichi. Je préfère des réponses courtes avec des options plutôt qu'un long texte unique."</div>
+            <div class="example-why">Avec ça, tu n'as plus jamais à te présenter. Claude sait tout, et chaque réponse tient compte de ce contexte.</div>
+        </div>
+    </div>
+
+    <h3>Exemple — Instructions pour le Projet "École hôtelière"</h3>
+
+    <div class="example-single">
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Instructions de Projet bien rédigées</div>
+            <div class="example-prompt example-prompt--good">"Je suis professeur de cuisine dans un lycée hôtelier à Nantes. J'enseigne principalement en BTS Management en Hôtellerie-Restauration, 1re et 2e année. Mes élèves ont un bon niveau technique de base mais ont parfois du mal avec la théorie.<br><br>Aide-moi à préparer des cours, des évaluations, des fiches techniques, des progressions pédagogiques. Je veux des contenus directement utilisables en classe, clairs, bien structurés. Quand je prépare une évaluation, propose toujours un barème détaillé."</div>
+        </div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Crée un Projet par "univers de travail". Deux suffiront pour commencer.</div>
+        <ul>
+            <li>Projet "Poiskai Sud" → tout ce qui touche au restaurant</li>
+            <li>Projet "École" → tout ce qui touche à l'enseignement</li>
+            <li>Les instructions du Projet = le brief permanent que Claude relit à chaque fois</li>
+            <li>Tu peux modifier les instructions à tout moment si quelque chose change</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5 — LES FICHIERS
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s5">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">05</span> Partager des documents</div>
+        <h2 class="section-title">Les<br>Fichiers</h2>
+        <p class="section-intro">Claude peut lire des documents que tu lui envoies. C'est très puissant pour analyser, résumer, corriger ou s'appuyer sur tes propres contenus.</p>
+    </div>
+
+    <h3>Ce qu'on peut envoyer</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">📄</div>
+            <div class="feature-body">
+                <div class="feature-title">Documents texte</div>
+                <div class="feature-desc">PDF, Word (.docx), fichiers texte (.txt). Claude peut les lire, les résumer, les corriger, en extraire des informations.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🖼️</div>
+            <div class="feature-body">
+                <div class="feature-title">Images</div>
+                <div class="feature-desc">Claude peut analyser une photo. Tu peux lui envoyer une photo d'un plat, d'une ardoise de menu, d'une fiche technique manuscrite, et lui demander de décrire ou transcrire.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <div class="feature-body">
+                <div class="feature-title">Tableaux</div>
+                <div class="feature-desc">Fichiers CSV ou Excel. Pratique pour analyser un tableau de coûts matière ou une liste de stocks.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Comment envoyer un fichier</h3>
+    <p>Dans le champ de conversation, clique sur l'icône <strong>trombone 📎</strong> (ou glisse-dépose le fichier directement). Écris ensuite ta demande en mentionnant le fichier.</p>
+
+    <h3>Exemples d'utilisation</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Résumer un document</div>
+            <div class="example-prompt example-prompt--good">"[Joint : programme_BTS_2026.pdf] Résume-moi les grandes thématiques du programme de BTS pour l'année prochaine en 10 points. Je dois préparer ma progression annuelle."</div>
+            <div class="example-why">Claude lit le PDF et te sort l'essentiel en 30 secondes.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Analyser une carte</div>
+            <div class="example-prompt example-prompt--good">"[Joint : carte_poiskai_avril.pdf] Regarde cette carte. Est-ce que l'équilibre entrées/plats/desserts te semble cohérent ? Y a-t-il des lacunes (allergie, végétarien…) ? Dis-moi ce que tu ferais différemment."</div>
+            <div class="example-why">Claude lit ta carte et t'apporte un regard extérieur structuré.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Corriger une évaluation rédigée</div>
+            <div class="example-prompt example-prompt--good">"[Joint : eval_techniques_cuisson.docx] Corrige l'orthographe et la formulation de cette évaluation. Vérifie que les consignes sont claires pour des élèves de 1re année. Ne change pas le fond, juste la forme."</div>
+            <div class="example-why">Tu récupères un document propre sans faire la relecture toi-même.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ Analyser une photo de plat</div>
+            <div class="example-prompt example-prompt--good">"[Joint : photo_dressage_eleve.jpg] C'est le dressage d'un élève en évaluation. Décris-moi les points positifs et les axes d'amélioration que je pourrais lui donner. Je veux un retour pédagogique bienveillant."</div>
+            <div class="example-why">Utile pour préparer un retour constructif rapidement.</div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">⚠️ Attention</div>
+        <div class="info-text">Ne pas envoyer de documents contenant des <strong>données personnelles sensibles</strong> (copies d'élèves avec noms, données de santé, informations bancaires). Claude est sécurisé mais la prudence reste de mise avec des données confidentielles.</div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Envoyer un fichier = donner un contexte concret à Claude.</div>
+        <ul>
+            <li>Joint un fichier + écris ta demande — les deux ensemble</li>
+            <li>Fonctionne avec PDF, Word, images, tableaux</li>
+            <li>Dans un Projet, les fichiers déposés sont disponibles dans toutes les conversations du Projet</li>
+            <li>Pas de données personnelles sensibles</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 6 — CLAUDE CODE
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s6">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">06</span> Pour les développeurs</div>
+        <h2 class="section-title">Claude<br>Code</h2>
+        <p class="section-intro">Claude Code est une version de Claude qui s'utilise directement dans le terminal d'un ordinateur. C'est un outil pour les développeurs.</p>
+    </div>
+
+    <div class="analogy">
+        <div class="analogy-label">En clair</div>
+        <div class="analogy-text">"Claude Code, c'est Claude mais pour écrire du code informatique directement dans les fichiers d'un projet de développement. Si tu ne fais pas de développement web ou d'applications, tu n'en auras jamais besoin."</div>
+    </div>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">👩‍💻</div>
+            <div class="feature-body">
+                <div class="feature-title">Pour qui ?</div>
+                <div class="feature-desc">Les développeurs, les personnes qui créent des sites web, des applications, des scripts automatisés.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🚫</div>
+            <div class="feature-body">
+                <div class="feature-title">Pas pour toi (et c'est très bien)</div>
+                <div class="feature-desc">Claude.ai dans le navigateur te donne accès à 95% des fonctionnalités utiles au quotidien. Claude Code n'ajoute rien pour un usage texte, cuisine, pédagogie ou communication.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">Bonne nouvelle</div>
+        <div class="info-text">Tout ce dont tu as besoin — écriture, cours, recettes, posts, réponses clients — se fait dans <strong>claude.app</strong> depuis ton navigateur. Pas besoin d'installer quoi que ce soit d'autre.</div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Claude Code ≠ Claude dans le navigateur. Tu n'en auras pas besoin.</div>
+        <ul>
+            <li>Claude dans le navigateur (claude.app) = pour toi</li>
+            <li>Claude Code (terminal) = pour les développeurs</li>
+            <li>Ta licence Pro couvre les deux — mais claude.app suffit largement</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 7 — LIMITES & BONS RÉFLEXES
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s7">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">07</span> Ce qu'il faut savoir</div>
+        <h2 class="section-title">Limites &<br>bons réflexes</h2>
+        <p class="section-intro">Claude est très puissant — mais il a des limites importantes. Les connaître, c'est l'utiliser intelligemment et éviter les mauvaises surprises.</p>
+    </div>
+
+    <h3>Les limites à connaître</h3>
+
+    <div class="feature-list">
+        <div class="feature-item">
+            <div class="feature-icon">🤥</div>
+            <div class="feature-body">
+                <div class="feature-title">Il peut inventer des informations</div>
+                <div class="feature-desc">C'est le défaut principal. Claude peut donner un fait précis (une date, un nom, un chiffre) avec une confiance absolue… et se tromper complètement. On appelle ça une "hallucination". <strong>Ne jamais utiliser sans vérifier les informations factuelles importantes.</strong></div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📅</div>
+            <div class="feature-body">
+                <div class="feature-title">Sa connaissance s'arrête en 2025</div>
+                <div class="feature-desc">Claude n'est pas connecté à internet. Il ne connaît pas l'actualité récente, les nouvelles lois, les nouveaux produits. Pour tout ce qui demande des infos récentes, Google reste ton ami.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🧑‍🍳</div>
+            <div class="feature-body">
+                <div class="feature-title">Il ne goûte pas</div>
+                <div class="feature-desc">Claude peut écrire des recettes, suggérer des associations de saveurs, mais il n'a jamais mangé. Son palais est théorique. Tes recettes à toi, c'est toi l'expert.</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-body">
+                <div class="feature-title">Confidentialité</div>
+                <div class="feature-desc">Ce que tu écris à Claude peut être utilisé par Anthropic pour améliorer ses modèles (sauf si tu désactives cette option dans les paramètres). Ne partage pas de données confidentielles sensibles : mots de passe, données personnelles d'élèves, informations financières privées.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Les bons réflexes</h3>
+
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">✅</span>
+            <div class="step-body">
+                <div class="step-title">Traiter Claude comme un premier jet</div>
+                <div class="step-desc">Une réponse de Claude = un brouillon. Tu lis, tu valides, tu ajustes, et tu envoies. Jamais copier-coller sans relire, surtout pour des communications officielles.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">✅</span>
+            <div class="step-body">
+                <div class="step-title">Vérifier les faits qui comptent</div>
+                <div class="step-desc">Si Claude te cite un texte de loi, un auteur, une date ou un chiffre important : vérifie. C'est rapide avec Google, et ça peut éviter des erreurs embarrassantes.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">✅</span>
+            <div class="step-body">
+                <div class="step-title">Donner toujours plus de contexte</div>
+                <div class="step-desc">Si la réponse n'est pas bonne, la première cause est presque toujours un manque de contexte dans ta demande. Relis ton prompt avant de penser que Claude est nul.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">✅</span>
+            <div class="step-body">
+                <div class="step-title">Utiliser les Projets pour les usages récurrents</div>
+                <div class="step-desc">Dès que tu te retrouves à répéter les mêmes informations au début d'une conversation, c'est le signe qu'il faut créer un Projet.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">✅</span>
+            <div class="step-body">
+                <div class="step-title">Itérer sans avoir peur</div>
+                <div class="step-desc">Il n'y a pas de "mauvaise" question. Claude ne juge pas, ne s'impatiente pas, ne se lasse pas. Tu peux lui demander 10 versions du même email — c'est fait pour ça.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>En cas de blocage</h3>
+    <p>Parfois Claude refuse de répondre à certaines demandes (contenus qui pourraient être dangereux, discriminatoires, etc.). C'est volontaire — ces garde-fous sont utiles. Si tu te retrouves bloqué sur une demande légitime, reformule ton message en précisant mieux ton contexte professionnel.</p>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir — Résumé final</div>
+        <div class="retenir-text">Claude est un outil extraordinaire — à condition de l'utiliser avec lucidité.</div>
+        <ul>
+            <li>Toujours relire avant d'envoyer ou d'utiliser une réponse</li>
+            <li>Vérifier les faits importants indépendamment</li>
+            <li>Plus tu lui donnes de contexte, meilleur il est</li>
+            <li>Les Projets = ta vraie valeur ajoutée avec Claude Pro</li>
+            <li>C'est un assistant, pas un oracle. La décision finale, c'est toujours toi.</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE FINALE — RÉCAP
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div style="background: #0A0A0A; min-height: 100vh; padding: 64px; display: flex; flex-direction: column; justify-content: center; color: #FFFFFF;">
+    <div style="font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #4A7C59; margin-bottom: 40px;">Récap en 7 points</div>
+
+    <div style="display: flex; flex-direction: column; gap: 1px; max-width: 700px; margin-bottom: 64px;">
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">01</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Claude = assistant qui écrit et réfléchit avec toi</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">Pas connecté à internet, peut se tromper, ne remplace pas ton jugement.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">02</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Le Chat = conversation en aller-retour</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">Rarement parfait du premier coup. Affine, demande des versions, itère.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">03</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">4 règles : Contexte → Précision → Format → Retour</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">Si sa réponse est mauvaise, relis ton message. Le problème est souvent là.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">04</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Les Projets = la vraie valeur ajoutée</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">Crée "Poiskai Sud" + "École". Rédige les instructions. Tu n'auras plus jamais à te présenter.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">05</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Les fichiers = donner un contexte concret</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">PDF, Word, images — envoie et demande. Pas de données personnelles sensibles.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">06</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Claude Code = pour les développeurs, pas pour toi</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">claude.app dans le navigateur est tout ce dont tu as besoin.</div>
+            </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.05); padding: 18px 22px; display: flex; gap: 18px; align-items: baseline;">
+            <span style="font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #4A7C59; min-width: 24px;">07</span>
+            <div>
+                <div style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Toujours relire. Vérifier les faits. Tu décides.</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.45;">Claude est un outil brillant. L'expertise et le jugement final, c'est toi.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.5;">
+            claude.app — disponible sur tous tes appareils<br>
+            <span style="color: rgba(255,255,255,0.15);">Questions ? Demande directement à Claude.</span>
+        </div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.2);">Mars 2026</div>
+    </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SECTION 8 — CAS CONCRET : FICHE DE CUISINE
+     ══════════════════════════════════════════════ -->
+<div class="page-break">
+<div class="page-wrap">
+<section class="section" id="s8">
+
+    <div class="section-header">
+        <div class="section-eyebrow"><span class="section-num">08</span> Cas concret</div>
+        <h2 class="section-title">Créer une<br>fiche de cuisine</h2>
+        <p class="section-intro">Exemple complet, de la demande à la fiche finale. On demande à Claude de générer un support de cours pour une recette — et on améliore ensemble jusqu'à avoir quelque chose d'utilisable directement en classe.</p>
+    </div>
+
+    <h3>Le contexte</h3>
+    <p>Tu prépares un cours sur les techniques de salaison et de fumage pour tes élèves de BTS 2e année. Tu veux une fiche technique propre, pédagogique, avec les bons points de vigilance. Tu pars de zéro.</p>
+
+    <div class="divider"></div>
+
+    <h3>Étape 1 — Le premier prompt (version basique)</h3>
+
+    <div class="examples-grid">
+        <div class="example-card example-card--bad">
+            <div class="example-label example-label--bad">❌ Trop vague</div>
+            <div class="example-prompt example-prompt--bad">"Fais-moi une fiche technique pour un gravlax."</div>
+            <div class="example-why">Claude va produire quelque chose de générique, niveau inconnu, sans objectifs pédagogiques, sans les infos dont tu as besoin en tant que prof.</div>
+        </div>
+        <div class="example-card example-card--good">
+            <div class="example-label example-label--good">✅ La bonne demande</div>
+            <div class="example-prompt example-prompt--good">"Je suis prof de cuisine en BTS 2e année. Je veux une fiche technique pédagogique pour un gravlax de saumon classique (aneth, sel, sucre, citron), pour 10 portions. La fiche doit inclure : objectifs pédagogiques, liste des ingrédients avec quantités précises, étapes numérotées et détaillées, matériel nécessaire, points de vigilance (erreurs fréquentes), suggestion de dressage, et une question de réflexion pour les élèves. Niveau BTS, ton pédagogique, vocabulaire professionnel."</div>
+            <div class="example-why">Contexte + niveau + recette précise + liste des sections voulues + ton. Claude a tout ce qu'il faut pour produire une fiche utilisable.</div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">💡 Astuce itération</div>
+        <div class="info-text">Une fois la première fiche générée, tu peux affiner avec des demandes comme : <strong>"Ajoute une colonne coût matière dans le tableau des ingrédients"</strong>, <strong>"Reformule les étapes pour que ce soit plus simple à comprendre pour un élève de 1re"</strong>, ou <strong>"Ajoute un encadré hygiène et sécurité alimentaire"</strong>.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3>Étape 2 — Le résultat : exemple de fiche générée</h3>
+    <p>Voici ce que Claude produit à partir du bon prompt ci-dessus — mis en forme pour être directement imprimable et distribué en classe. Le template Excel pré-rempli avec cette recette est téléchargeable ci-dessous.</p>
+
+    <a href="Fiche_Technique_Template.xlsx" download style="display:inline-flex;align-items:center;gap:12px;background:#0A0A0A;color:#FFFFFF;text-decoration:none;padding:14px 22px;margin:16px 0 28px;border-radius:2px;font-family:'Satoshi',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:background 0.15s;" onmouseover="this.style.background='#4A7C59'" onmouseout="this.style.background='#0A0A0A'">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 1v9M8 10l-3-3M8 10l3-3M2 12v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="#4A7C59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Télécharger le template Excel — Fiche technique (exemple Gravlax inclus)
+    </a>
+
+    <!-- ════════════════════════════════ FICHE TECHNIQUE ════════════════════════════════ -->
+    <div class="page-break-avoid" style="border: 2px solid #0A0A0A; margin: 28px 0; font-size: 13px;">
+
+        <!-- HEADER FICHE -->
+        <div style="background: #0A0A0A; color: #FFFFFF; padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div style="font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px;">Fiche Technique Pédagogique</div>
+                <div style="font-size: 22px; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase;">Gravlax de saumon</div>
+                <div style="font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px;">Marinade aneth · sel · sucre · citron</div>
+            </div>
+            <div style="text-align: right; font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.6;">
+                <div>BTS MHR · 2e année</div>
+                <div>10 portions</div>
+                <div>Difficulté : ★★☆</div>
+            </div>
+        </div>
+
+        <!-- BANDE INFOS RAPIDES -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #E8E8E8; border-bottom: 1px solid #E8E8E8;">
+            <div style="background: #F7F7F7; padding: 10px 14px; text-align: center;">
+                <div style="font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #AAAAAA; margin-bottom: 4px;">Préparation</div>
+                <div style="font-size: 16px; font-weight: 900; color: #0A0A0A;">30 min</div>
+            </div>
+            <div style="background: #F7F7F7; padding: 10px 14px; text-align: center;">
+                <div style="font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #AAAAAA; margin-bottom: 4px;">Marinade</div>
+                <div style="font-size: 16px; font-weight: 900; color: #0A0A0A;">48 h</div>
+            </div>
+            <div style="background: #F7F7F7; padding: 10px 14px; text-align: center;">
+                <div style="font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #AAAAAA; margin-bottom: 4px;">Cuisson</div>
+                <div style="font-size: 16px; font-weight: 900; color: #0A0A0A;">Aucune</div>
+            </div>
+            <div style="background: #F7F7F7; padding: 10px 14px; text-align: center;">
+                <div style="font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #AAAAAA; margin-bottom: 4px;">Service</div>
+                <div style="font-size: 16px; font-weight: 900; color: #0A0A0A;">Froid</div>
+            </div>
+        </div>
+
+        <div style="padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+            <!-- COLONNE GAUCHE -->
+            <div>
+                <!-- OBJECTIFS PÉDAGOGIQUES -->
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #4A7C59; margin-bottom: 8px; border-bottom: 2px solid #4A7C59; padding-bottom: 4px;">Objectifs pédagogiques</div>
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div style="display: flex; gap: 8px; font-size: 12px; color: #333; align-items: baseline;"><span style="color: #4A7C59; font-weight: 700; flex-shrink:0;">→</span> Maîtriser la technique de salaison à sec</div>
+                        <div style="display: flex; gap: 8px; font-size: 12px; color: #333; align-items: baseline;"><span style="color: #4A7C59; font-weight: 700; flex-shrink:0;">→</span> Comprendre le rôle du sel et du sucre dans la conservation</div>
+                        <div style="display: flex; gap: 8px; font-size: 12px; color: #333; align-items: baseline;"><span style="color: #4A7C59; font-weight: 700; flex-shrink:0;">→</span> Travailler la précision des pesées et des timings</div>
+                        <div style="display: flex; gap: 8px; font-size: 12px; color: #333; align-items: baseline;"><span style="color: #4A7C59; font-weight: 700; flex-shrink:0;">→</span> Réaliser un tranchage régulier à la japonaise</div>
+                    </div>
+                </div>
+
+                <!-- MATÉRIEL -->
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #0A0A0A; margin-bottom: 8px; border-bottom: 1px solid #E8E8E8; padding-bottom: 4px;">Matériel</div>
+                    <div style="font-size: 12px; color: #555; line-height: 1.7;">
+                        Balance de précision · Planche et couteau filet de sole · Film alimentaire · Plat creux · Poids (1 à 2 kg) · Couteau trancheur · Pince à désarêter
+                    </div>
+                </div>
+
+                <!-- POINTS DE VIGILANCE -->
+                <div style="background: #FFF9EC; border-left: 3px solid #E8A020; padding: 12px 14px;">
+                    <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #C07820; margin-bottom: 8px;">⚠ Points de vigilance</div>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div style="font-size: 11px; color: #555; line-height: 1.5;"><strong style="color:#0A0A0A;">Ratio sel/sucre :</strong> 60/40 à respecter. Trop de sel = chair sèche et trop salée.</div>
+                        <div style="font-size: 11px; color: #555; line-height: 1.5;"><strong style="color:#0A0A0A;">Durée marinade :</strong> 48h minimum, 72h maximum. Au-delà, la chair devient trop ferme.</div>
+                        <div style="font-size: 11px; color: #555; line-height: 1.5;"><strong style="color:#0A0A0A;">Rinçage :</strong> abondant et minutieux. Tout grain de sel résiduel = point trop salé en bouche.</div>
+                        <div style="font-size: 11px; color: #555; line-height: 1.5;"><strong style="color:#0A0A0A;">Tranchage :</strong> couteau très tranchant, lame inclinée à 30°, pression nulle sur la chair.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLONNE DROITE -->
+            <div>
+                <!-- INGRÉDIENTS -->
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #0A0A0A; margin-bottom: 8px; border-bottom: 1px solid #E8E8E8; padding-bottom: 4px;">Ingrédients — 10 portions</div>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                        <thead>
+                            <tr style="background: #F7F7F7;">
+                                <th style="text-align: left; padding: 5px 8px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #AAAAAA; font-weight: 700; border-bottom: 1px solid #E8E8E8;">Denrée</th>
+                                <th style="text-align: right; padding: 5px 8px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #AAAAAA; font-weight: 700; border-bottom: 1px solid #E8E8E8;">Unité</th>
+                                <th style="text-align: right; padding: 5px 8px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #AAAAAA; font-weight: 700; border-bottom: 1px solid #E8E8E8;">Qté</th>
+                                <th style="text-align: center; padding: 5px 8px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #AAAAAA; font-weight: 700; border-bottom: 1px solid #E8E8E8;">Étape</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Saumon (filet, sans peau)</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">g</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">1 200</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #D4ECD9; color: #2A6035; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">A</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Gros sel de mer</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">g</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">120</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">B</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Sucre semoule</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">g</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">80</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">B</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Aneth frais</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">botte</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">1</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">B</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Citron (zeste + jus)</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">pièce</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">2</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">B</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #F0F0F0;">
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Poivre noir concassé</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">g</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">5</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">B</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px 8px; color: #0A0A0A; font-weight: 600;">Pain de seigle · crème citronnée</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #555;">—</td>
+                                <td style="padding: 5px 8px; text-align: right; color: #0A0A0A; font-weight: 700;">p.m.</td>
+                                <td style="padding: 5px 8px; text-align: center;"><span style="background: #E8E8F8; color: #3A3A80; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 2px;">C</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPES DE PRÉPARATION -->
+        <div style="border-top: 1px solid #E8E8E8; padding: 20px 24px;">
+            <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #0A0A0A; margin-bottom: 14px; border-bottom: 1px solid #E8E8E8; padding-bottom: 4px;">Préparation — Étapes</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <div style="background: #D4ECD9; color: #2A6035; font-size: 9px; font-weight: 800; padding: 3px 8px; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; margin-top: 2px; border-radius: 2px;">A — Préparer</div>
+                    <div style="font-size: 12px; color: #333; line-height: 1.55;">Lever et désarêter le filet de saumon à la pince. Vérifier l'absence totale d'arêtes en passant le doigt à contre-courant. Essuyer soigneusement sans rincer.</div>
+                </div>
+
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <div style="background: #FDE8CC; color: #8A4A00; font-size: 9px; font-weight: 800; padding: 3px 8px; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; margin-top: 2px; border-radius: 2px;">B — Mariner</div>
+                    <div style="font-size: 12px; color: #333; line-height: 1.55;">Mélanger sel, sucre, zestes de citron, poivre concassé et aneth haché. Déposer la moitié du mélange dans un plat. Poser le saumon côté chair vers le haut. Recouvrir du reste du mélange. Filmer, placer un poids, réfrigérer 48h. Retourner à mi-temps.</div>
+                </div>
+
+                <div style="display: flex; gap: 14px; align-items: flex-start;">
+                    <div style="background: #E8E8F8; color: #3A3A80; font-size: 9px; font-weight: 800; padding: 3px 8px; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; margin-top: 2px; border-radius: 2px;">C — Finir</div>
+                    <div style="font-size: 12px; color: #333; line-height: 1.55;">Rincer abondamment à l'eau froide, sécher sur papier absorbant. Trancher en biais à l'aide d'un couteau trancheur bien affûté, tranches fines et régulières (~3 mm). Dresser immédiatement ou filmer et conserver 24h max.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRESSAGE + QUESTION -->
+        <div style="border-top: 1px solid #E8E8E8; padding: 16px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #0A0A0A; margin-bottom: 8px;">Suggestion de dressage</div>
+                <div style="font-size: 12px; color: #555; line-height: 1.6;">3 tranches légèrement superposées en éventail. Toast de seigle toasté à côté. Quenelle de crème citronnée. Quelques pluches d'aneth frais. Trait de jus de citron au service.</div>
+            </div>
+            <div style="background: #F7F7F7; padding: 14px; border-left: 3px solid #4A7C59;">
+                <div style="font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #4A7C59; margin-bottom: 6px;">Question de réflexion</div>
+                <div style="font-size: 12px; color: #333; line-height: 1.55; font-style: italic;">"Quel est le rôle exact du sucre dans cette marinade ? Pourrait-on s'en passer ? Quelles en seraient les conséquences sur le rendu final ?"</div>
+            </div>
+        </div>
+
+    </div>
+    <!-- ════════════════════════════ FIN FICHE TECHNIQUE ════════════════════════════ -->
+
+    <div class="divider"></div>
+
+    <h3>Étape 3 — Comment itérer pour personnaliser</h3>
+    <p>Une fois la fiche de base générée, tu peux demander des ajustements précis :</p>
+
+    <div class="steps">
+        <div class="step">
+            <span class="step-num">→</span>
+            <div class="step-body">
+                <div class="step-title">"Adapte pour une classe de 1re année, simplifie le vocabulaire"</div>
+                <div class="step-desc">Claude reformule les étapes avec des mots plus accessibles, réduit la complexité des explications.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">→</span>
+            <div class="step-body">
+                <div class="step-title">"Ajoute une colonne prix unitaire et coût matière total"</div>
+                <div class="step-desc">Claude complète le tableau avec les colonnes de gestion. Tu remplis les prix toi-même ou tu lui donnes les valeurs.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">→</span>
+            <div class="step-body">
+                <div class="step-title">"Ajoute un encadré sur les règles HACCP à respecter"</div>
+                <div class="step-desc">Claude intègre automatiquement les points de sécurité alimentaire pertinents pour cette technique.</div>
+            </div>
+        </div>
+        <div class="step">
+            <span class="step-num">→</span>
+            <div class="step-body">
+                <div class="step-title">"Propose une variante avec de la truite fumée et de l'orange"</div>
+                <div class="step-desc">Claude génère une fiche variante en 30 secondes, en conservant la même structure.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="info-label">💡 Pour aller plus loin</div>
+        <div class="info-text">Dans ton Projet "École", dépose ta fiche gravlax comme fichier de référence. Tu pourras ensuite demander : <strong>"Génère une fiche dans le même format pour une brandade de morue"</strong> — et Claude reprendra exactement ta structure.</div>
+    </div>
+
+    <div class="retenir page-break-avoid">
+        <div class="retenir-label">À retenir</div>
+        <div class="retenir-text">Claude peut générer une fiche technique complète en 2 minutes. Toi, tu valides le fond et l'imprime.</div>
+        <ul>
+            <li>Donne-lui le niveau des élèves, les sections voulues et le ton pédagogique</li>
+            <li>Itère section par section pour affiner (HACCP, coûts, variantes…)</li>
+            <li>Sauvegarde une fiche réussie dans ton Projet : elle devient ton gabarit pour toutes les suivantes</li>
+            <li>Tu restes l'expert du goût et de la technique — Claude s'occupe de la mise en forme et de la rédaction</li>
+        </ul>
+    </div>
+
+</section>
+</div>
+</div>
+
+</body>
+</html>
